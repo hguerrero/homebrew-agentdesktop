@@ -1,9 +1,9 @@
 cask "agentdesktop" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.7.0"
-  sha256 arm:   "5f3a539ae07211a8337272e2ca596786bfcce6086d247e652dfc7c6e2a74338f",
-         intel: "d543dcf6be3fd737dc5b9aba5778e116ff7f9766b4f6bb97f813703f53428419"
+  version "0.8.0"
+  sha256 arm:   "d42fbdc4ca60c9c870909947329354413c9e587cb579dfe84d53e21cc8076f1a",
+         intel: "8aa9376edacc6e43457984a27651a23488c2cee8024092a2a5ff986b93d5ddcf"
 
   url "https://github.com/agentdesktop-dev/agentdesktop/releases/download/v#{version}/agentdesktop-macos-#{arch}.pkg"
   name "Agentdesktop"
