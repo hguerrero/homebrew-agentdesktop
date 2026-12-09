@@ -1,8 +1,8 @@
 class AgentdesktopHeadless < Formula
   desc "Agentdesktop daemon and CLI without the desktop UI, for headless Linux hosts"
   homepage "https://agentdesktop.dev/"
-  url "https://github.com/agentdesktop-dev/agentdesktop/releases/download/v0.8.0/agentdesktop-headless-linux-amd64"
-  sha256 "d44028c7884d6cf76849ffc7be534757ed6147eb6e7e948dd1d503128cab88da"
+  url "https://github.com/agentdesktop-dev/agentdesktop/releases/download/v0.8.1/agentdesktop-headless-linux-amd64"
+  sha256 "a45fab621784ef8ff172c8072defc2b9c488492c80b64446ed80ba949a085436"
   license "Apache-2.0"
 
   livecheck do
