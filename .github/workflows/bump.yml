@@ -1,4 +1,4 @@
-# brew tap-new uses this file to generate an autobump workflow for the new tap
+# Opens a PR with `brew bump` when upstream publishes a new release (daily, or on edits to this file).
 name: brew bump
 
 on:
@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - .github/workflows/autobump.yml
+      - .github/workflows/bump.yml
   schedule:
     # Every day at 8:20 UTC
     - cron: 20 8 * * *

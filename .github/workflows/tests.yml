@@ -1,4 +1,4 @@
-# brew tap-new uses this file to generate a PR test workflow for the new tap
+# Runs `brew test-bot` (audit, style, install, test, bottle build) on PRs and pushes to main.
 name: brew test-bot
 
 on:

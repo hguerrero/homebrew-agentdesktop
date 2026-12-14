@@ -33,15 +33,41 @@ cask "agentdesktop"             # macOS
 brew "agentdesktop-headless"    # Linux
 ```
 
-## Maintenance
+## Updating
 
-The `brew bump` workflow opens a pull request daily when upstream publishes a new
-release. To bump by hand:
+`.github/workflows/bump.yml` runs `brew bump` daily and opens a PR when upstream
+publishes a new release. The PR runs `brew test-bot`
+(`.github/workflows/tests.yml`), which audits the formulae and builds bottles.
+The workflow opens the PR with a short-lived GitHub App token (`APP_CLIENT_ID`
+and `APP_PRIVATE_KEY` repository secrets), because PRs opened with the default
+`GITHUB_TOKEN` do not trigger workflows.
+
+To bump by hand:
 
 ```sh
 brew bump-cask-pr --version <version> hguerrero/agentdesktop/agentdesktop
 brew bump-formula-pr --version <version> hguerrero/agentdesktop/agentdesktop-headless
 ```
+
+To test a change locally before pushing:
+
+```sh
+brew install --build-from-source hguerrero/agentdesktop/agentdesktop-headless
+brew test agentdesktop-headless
+brew audit --strict hguerrero/agentdesktop/agentdesktop-headless
+```
+
+## Publishing
+
+Review each bump PR and wait for its checks to pass. Then publish its bottles
+with `brew pr-pull` (preferably with the reviewed commit SHA):
+
+```sh
+brew pr-pull --tap=hguerrero/agentdesktop --head-sha=<sha> <PR number>
+```
+
+or run the **brew pr-pull** workflow from the Actions tab with the PR number
+and, optionally, the expected head SHA.
 
 ## Documentation
 

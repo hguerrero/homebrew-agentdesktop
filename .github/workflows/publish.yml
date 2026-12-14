@@ -1,4 +1,4 @@
-# brew tap-new uses this file to generate a bottle publish workflow for the new tap
+# Publishes the bottles of a green PR with `brew pr-pull`. Run it manually from the Actions tab.
 name: brew pr-pull
 
 on:
